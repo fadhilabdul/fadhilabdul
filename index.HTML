@@ -115,6 +115,7 @@ dl{display:grid;grid-template-columns:100px 1fr;gap:6px 10px}dt{font-weight:800;
 .gi::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 70% 20%,rgba(255,255,255,.25),transparent 50%),repeating-linear-gradient(90deg,transparent 0 38px,rgba(255,255,255,.06) 38px 40px)}
 .gi span{position:absolute;left:0;right:0;bottom:0;padding:44px 14px 14px;background:linear-gradient(transparent,#000d);color:#fff;font-weight:600;font-size:.9rem;transform:translateY(55%);transition:.4s}.gi:hover span{transform:none}.gi b{display:block;font:400 1.3rem 'Anton',sans-serif;letter-spacing:.05em}
 .gi i{position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-120%);transition:.8s}.gi:hover i{transform:translateX(120%)}
+.gi{background:linear-gradient(145deg,#e8590c,#7c2d12)}.gi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.9,.2,1)}.gi:hover img{transform:scale(1.08)}
 /* ach */
 .achs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
 .ach{display:flex;gap:16px;align-items:center;cursor:pointer}.ach .ic{width:56px;height:56px;flex:none;color:var(--or2);filter:drop-shadow(0 0 14px var(--gl));animation:pu 2.4s ease-in-out infinite}
@@ -146,7 +147,7 @@ footer{position:relative;z-index:1;text-align:center;padding:34px;color:var(--mu
 <nav><a href="#home" class="brand" data-go><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5.6 5.6c3 3 3 9.8 0 12.8M18.4 5.6c-3 3-3 9.8 0 12.8"/></svg>FADHIL</a><ul class="links" id="ln">
 <li><a href="#home" data-go class="on">Beranda</a></li><li><a href="#profil" data-go>Profil</a></li><li><a href="#hobi" data-go>Hobi</a></li><li><a href="#galeri" data-go>Galeri</a></li><li><a href="#achievement" data-go>Achievement</a></li><li><a href="#goals" data-go>Cita-cita</a></li><li><a href="#kontak" data-go>Hubungi Aku</a></li></ul><button id="bg2" aria-label="Menu">Menu</button></nav>
 
-<section id="home" data-a="l" data-t="Beranda"><div><p class="hi r">Welcome to the court</p><h1><span class="w" id="h1a">Fadhil</span><span class="w o" id="h1b">Abdul      Razzak</span></h1><div class="typ r" id="typ"></div><p class="lead r">Aku suka basket, baca buku, dan work out. Ini portofolio digitalku, tempat semua poin dan momen terbaikku.</p><div class="r"><a href="#achievement" data-go class="btn mg" id="i1"></a><a href="#kontak" data-go class="btn g mg" id="i2"></a></div></div>
+<section id="home" data-a="l" data-t="Beranda"><div><p class="hi r">Welcome to the court</p><h1><span class="w" id="h1a">Fadhil</span><span class="w o" id="h1b">Abdul   Razzak</span></h1><div class="typ r" id="typ"></div><p class="lead r">Aku suka basket, baca buku, dan work out. Ini portofolio digitalku, tempat semua poin dan momen terbaikku.</p><div class="r"><a href="#achievement" data-go class="btn mg" id="i1"></a><a href="#kontak" data-go class="btn g mg" id="i2"></a></div></div>
 <div class="stage r"><canvas id="cv"></canvas><div id="shd"></div><div class="sb"><div><small>HOME</small><b>23</b></div><div class="sc"><small>SHOT CLOCK</small><b id="sc">24</b></div><div><small>GUEST</small><b id="gs">21</b></div></div></div></section>
 <div class="ticker"><div class="tk" id="tk"></div></div><div class="ticker t2"><div class="tk" id="tk2"></div></div>
 
@@ -187,7 +188,7 @@ $('#i1').innerHTML=ic('trophy')+'Achievement';$('#i2').innerHTML=ic('mail')+'Hub
 $('#hg').innerHTML=HOB.map(function(h,i){return '<div class="fl r" style="--i:'+i+'" tabindex="0"><div class="in"><div class="f">'+ic(h[0])+'<h3>'+h[1]+'</h3></div><div class="k">'+h[2]+'</div></div></div>'}).join('');
 $$('.fl').forEach(function(f){f.onclick=function(){f.classList.toggle('on')}});
 $('#sk').innerHTML=SK.map(function(s){return '<div class="sk"><div><span>'+s[0]+'</span><span>0</span></div><div class="bar"><b data-w="'+s[1]+'"></b></div></div>'}).join('');
-$('#gal').innerHTML=GAL.map(function(g){return '<div class="gi r tilt" style="background:linear-gradient(145deg,'+g[3]+')">'+ic(g[0])+'<i></i><span><b>'+g[1]+'</b>'+g[2]+'</span></div>'}).join('');
+$('#gal').innerHTML=['fadhil.png','fadhil1.png','fadhil2.png'].map(function(f){return '<div class="gi r tilt"><img src="'+f+'" alt="Fadhil" loading="lazy" onerror="this.style.display=\'none\'"><i></i></div>'}).join('');
 $('#achs').innerHTML=ACH.map(function(a){return '<div class="card ach r tilt'+(a[3]?'':' lock')+'">'+ic(a[3]?a[0]:'lock')+'<div><h3>'+a[1]+'</h3><p>'+a[2]+'</p><small>'+(a[3]?'TERBUKA':'TERKUNCI')+'</small></div></div>'}).join('');
 $('#ct').innerHTML=CT.map(function(c){return '<a class="card r tilt" href="'+c[3]+'"'+(c[3][0]=='h'?' target="_blank" rel="noopener"':'')+'>'+ic(c[0])+'<h3>'+c[1]+'</h3><b>'+c[2]+'</b></a>'}).join('');
 $$('.ach.lock').forEach(function(a){a.onclick=function(){a.classList.remove('sh');void a.offsetWidth;a.classList.add('sh')}});
